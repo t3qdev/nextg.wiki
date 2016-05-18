@@ -1,36 +1,22 @@
 ###개발환경 파일럿 서버구성
 1. 프로젝트관리: JIRA
  * https://t3qdev.atlassian.net
- * 이슈 및 일정등록
-1. 분산형상관리: GitHub
+1. 형상관리: GitHub
  * https://github.com/t3qdev/nextg
-1. 로컬개발환경: IDE(Eclipse) 
+1. 통합개발도구: Eclipse
  * Task Repository: https://t3qdev.atlassian.net
-1. Continuous Integration: Jenkins
- * http://192.168.0.112:5000/
- * Plug-In
-     * Maven Plugin     
-     * SonarQube Plugin
-     * Cobertura Plugin
-     * GitHub plugin
-     * GIT plugin
-     * Deploy to container Plugin
+1. Maven Repository: Nexus
+ * http://192.168.0.115:8080/nexus
+1. 지속적 배포(Continuous Integration): Jenkins
+ * http://192.168.0.115:8080/jenkins/
 1. 품질관리: SonarQube
- * http://192.168.0.112:9000/dashboard/index/13
- * 정적분석 프로파일
-     * Sonar way: findBugs, PMD, CheckStyle의 룰셋 통합 지원
+ * http://192.168.0.115:9000/
  * Plug-In
      * 테스트 커버리지: Cobertura
      * Java: SonarQube rule engine
      * Git: Git SCM Provider
- * Dashboard 모니터링
-     * Lines of Code
-     * Duplications
-     * Complexity
-     * Debt : 기술부채
-     * Unit Tests Coverage
-1. 개발(테스트)서버: Tomcat
- * http://192.168.0.237:8080/nextg
+1. 개발서버: Tomcat
+ * http://192.168.0.115:8080/nextg
 
 ###개발환경 파일럿 시나리오
 1. JIRA 
