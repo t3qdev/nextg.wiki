@@ -6,6 +6,7 @@
  * https://github.com/t3qdev/nextg
 1. 통합개발도구: Eclipse
  * Task Repository: https://t3qdev.atlassian.net
+ * Git Repository: https://github.com/t3qdev/nextg.git
 1. Maven Repository: Nexus
  * http://192.168.0.115:8080/nexus
 1. 지속적 배포(Continuous Integration): Jenkins
