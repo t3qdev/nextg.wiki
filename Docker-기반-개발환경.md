@@ -140,6 +140,17 @@ backend sonarqube
 
 
 **Jenkins**
+접근은 기본 8080이나 톰캣과 포트 중복으로 haproxy 에서 8888으로 변경 하여 접근 
+http://호스트계정:8888/  
+* Jenkins 관리 > 플러그인관리> 설치가능 
+```
+Git Plugin
+Publish over SSH 
+Deploy to container (Tomcat 배포)
+SonarQube Plugin
+Cobertura Plugin
+```
+플러그인 설치
 
 
 
