@@ -35,6 +35,18 @@ Nexus 는 아직 Official 배포가 되지 않았다.
 
 기본 배포본에 직접 Nexus 를 설치하도록 한다.
 
+모니터링(cAdvisor)
+* # docker pull docker.io/google/cadvisor
+* # docker run --privileged -itd --name jenkins docker.io/jenkins /bin/bash
+* # docker exec jenkins /usr/local/bin/jenkins.sh
+* # docker inspect jenkins | grep IP  
+* # docker run -d --privileged -v=/:/rootfs:ro -v=/cgroup:/cgroup:ro  -v=/var/run:/var/run -v=/sys:/sys:ro -v=/var/lib/docker:/var/lib/docker:ro  --name=cadvisor  google/cadvisor:latest /bin/bash
+
+http://~~:8080/  접근하면 모니터링 화면이 나타남.
+
+
+
+
 
 
 **HaProxy**
