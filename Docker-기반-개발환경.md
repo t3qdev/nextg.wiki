@@ -42,9 +42,8 @@ Nexus 는 아직 Official 배포가 되지 않았다.
 호스트에 설치하여 호스트로 들어오는 요청을 분배시킨다. 설치는 쉽다.
 * # yum install -y haproxy 
 * 설치가 되었으면 실제 설정을 잡아준다.
-* 서비스할 포트를 정의한다.
-*   - Tomcat:8080 , Nexus :8081 , SonarQube:9000 , Jenkins:8888
-설정파일은 /etc/haproxy/haproxy.cfg 이다.
+* 서비스할 포트를 정의한다. Tomcat:8080,Nexus:8081,SonarQube:9000,Jenkins:8888
+* 설정파일은 /etc/haproxy/haproxy.cfg 이다.  아이피는 위에서 찾은 아이피를 넣는다
 ```
 #-----------------------------------------
 # Nexus  8081
