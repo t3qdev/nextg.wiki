@@ -130,13 +130,13 @@ backend sonarqube
 **tomcat**
 매니저 유저추가.
 * # vi /usr/local/tomcat/conf/tomcat-users.xml
-```  <role rolename="manager-script"/>
-  <role rolename="manager-gui"/>
-  <user username="**tomcat**" password="**tomcat**" roles="manager-script,manager-gui"/>
+```  
+<role rolename="manager-script"/>
+<role rolename="manager-gui"/>
+<user username="**tomcat**" password="**tomcat**" roles="manager-script,manager-gui"/>
 ```
-* # /usr/local/tomcat/bin/shutdown.sh
-* # /usr/local/tomcat/bin/start.sh
-
+* # /usr/local/tomcat/bin/shutdown.sh  // 정지
+* # /usr/local/tomcat/bin/start.sh     // 시작
 
 
 **Jenkins**
