@@ -42,6 +42,7 @@ Nexus 는 아직 Official 배포가 되지 않았다.
 * 서비스할 포트를 정의한다.
 *   - Tomcat:8080 , Nexus :8081 , SonarQube:9000 , Jenkins:8888
 설정파일은 /etc/haproxy/haproxy.cfg 이다.
+```
 #-----------------------------------------
 # Nexus  8081
 #-----------------------------------------
@@ -79,4 +80,4 @@ frontend sonarqube9000 *:9000
 
 backend sonarqube
    server sonarqube1 172.17.0.7:9000 check
-
+```
