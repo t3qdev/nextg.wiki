@@ -16,18 +16,18 @@ Docker 컨테이너 블럭 : Jenkins, Nexus, SonarQube, Tomcat8 (Jboss)
 * # docker inspect jenkins | grep IP   //아이피확인
  
 **SonarQube**
-`# docker pull docker.io/sonarqube           // 이미지 다운`
-`# docker run --privileged -itd --name sonarqube docker.io/sonarqube  /bin/bash   //컨테이너 동작`
-`# docker exec sonarqube /opt/sonarqube/bin/run.sh    // 데몬시작 Ctrl+C 로 빠져나옴`
-`# docker ps                          //정상동작/포트 확인   9000포트 사용`
-`# docker inspect sonarqube | grep IP   //아이피확인`
+* # docker pull docker.io/sonarqube           // 이미지 다운
+* # docker run --privileged -itd --name sonarqube docker.io/sonarqube  /bin/bash   //컨테이너 동작
+* # docker exec sonarqube /opt/sonarqube/bin/run.sh    // 데몬시작 Ctrl+C 로 빠져나옴
+* # docker ps                          //정상동작/포트 확인   9000포트 사용
+* # docker inspect sonarqube | grep IP   //아이피확인
 
 **Tomcat8**
-`# docker pull docker.io/tomcat           // 이미지 다운`
-`# docker run --privileged -itd --name tomcat docker.io/tomcat  /bin/bash   //컨테이너 동작`
-`# docker exec tomcat /usr/local/tomcat/bin/startup.sh    // 데몬시작`
-`# docker ps                          //정상동작/포트 확인  8080포트사용`
-`# docker inspect tomcat | grep IP   //아이피확인`
+* # docker pull docker.io/tomcat           // 이미지 다운
+* # docker run --privileged -itd --name tomcat docker.io/tomcat  /bin/bash   //컨테이너 동작
+* # docker exec tomcat /usr/local/tomcat/bin/startup.sh    // 데몬시작
+* # docker ps                          //정상동작/포트 확인  8080포트사용
+* # docker inspect tomcat | grep IP   //아이피확인
 
 **Nexus**
 Nexus 는 아직 Official 배포가 되지 않았다.
@@ -37,14 +37,14 @@ Nexus 는 아직 Official 배포가 되지 않았다.
 
 **HaProxy**
 호스트에 설치하여 호스트로 들어오는 요청을 분배시킨다. 설치는 쉽다.
-# yum install -y haproxy 
+* # yum install -y haproxy 
 설치가 되었으면 실제 설정을 잡아준다.
 서비스할 포트를 정의한다.
   - Tomcat:8080 , Nexus :8081 , SonarQube:9000 , Jenkins:8888
 설정파일은 /etc/haproxy/haproxy.cfg 이다.
-`#-----------------------------------------
-# Nexus  8081
-#-----------------------------------------
+> #-----------------------------------------
+> # Nexus  8081
+> #-----------------------------------------
 frontend nexus *:8081
     default_backend nexus
 
@@ -79,4 +79,4 @@ frontend sonarqube9000 *:9000
 
 backend sonarqube
    server sonarqube1 172.17.0.7:9000 check
-`
+
