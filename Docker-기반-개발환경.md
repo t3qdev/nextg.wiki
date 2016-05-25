@@ -128,11 +128,18 @@ backend sonarqube
   Role > Add > Nexus Deployment Role,Nexus Developer Role, Repo: All Repositoreis (FullControl)추가
 
 **tomcat**
+매니저 유저추가.
+* # vi /usr/local/tomcat/conf/tomcat-users.xml
+```  <role rolename="manager-script"/>
+  <role rolename="manager-gui"/>
+  <user username="**tomcat**" password="**tomcat**" roles="manager-script,manager-gui"/>
+```
+* # /usr/local/tomcat/bin/shutdown.sh
+* # /usr/local/tomcat/bin/start.sh
 
 
 
 **Jenkins**
-
 
 
 
