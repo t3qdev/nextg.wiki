@@ -1,0 +1,86 @@
+
+### Docker 기반 개발 환경 구축
+
+Docker 기반의 환경은 하나의 Docker 에 하나의 서버스를 기본 동작하도록 하며
+호스트에선 Haproxy 를 사용하여 각 Docker 서비스를 연결한다.
+
+
+서비스 분산 관리 : Haproxy
+Docker 컨테이너 블럭 : Jenkins, Nexus, SonarQube, Tomcat8 (Jboss)
+
+**Jenkins**
+* # docker pull docker.io/jenkins           // 이미지 다운
+* # docker run --privileged -itd --name jenkins docker.io/jenkins  /bin/bash   //컨테이너 동작
+* # docker exec jenkins /usr/local/bin/jenkins.sh    // 데몬시작
+* # docker ps                          //정상동작/포트 확인   8080포트 사용
+* # docker inspect jenkins | grep IP   //아이피확인
+ 
+**SonarQube**
+* # docker pull docker.io/sonarqube           // 이미지 다운
+* # docker run --privileged -itd --name sonarqube docker.io/sonarqube  /bin/bash   //컨테이너 동작
+* # docker exec sonarqube /opt/sonarqube/bin/run.sh    // 데몬시작 Ctrl+C 로 빠져나옴
+* # docker ps                          //정상동작/포트 확인   9000포트 사용
+* # docker inspect sonarqube | grep IP   //아이피확인
+
+**Tomcat8**
+* # docker pull docker.io/tomcat           // 이미지 다운
+* # docker run --privileged -itd --name tomcat docker.io/tomcat  /bin/bash   //컨테이너 동작
+* # docker exec tomcat /usr/local/tomcat/bin/startup.sh    // 데몬시작
+* # docker ps                          //정상동작/포트 확인  8080포트사용
+* # docker inspect tomcat | grep IP   //아이피확인
+
+**Nexus**
+
+Nexus 는 아직 Official 배포가 되지 않았다.
+
+기본 배포본에 직접 Nexus 를 설치하도록 한다.
+
+
+
+**HaProxy**
+
+호스트에 설치하여 호스트로 들어오는 요청을 분배시킨다. 설치는 쉽다.
+* # yum install -y haproxy 
+* 설치가 되었으면 실제 설정을 잡아준다.
+* 서비스할 포트를 정의한다. Tomcat:8080,Nexus:8081,SonarQube:9000,Jenkins:8888
+* 설정파일은 /etc/haproxy/haproxy.cfg 이다.  아이피는 위에서 찾은 아이피를 넣는다
+```
+#-----------------------------------------
+# Nexus  8081
+#-----------------------------------------
+frontend nexus *:8081
+    default_backend nexus
+
+backend nexus
+   server nexus1 172.17.0.3:8081 check
+
+#-----------------------------------------
+# jenkins 8888
+#-----------------------------------------
+frontend jenkins8888 *:8888
+    default_backend  jenkins
+
+backend jenkins
+   server jenkins1 172.17.0.5:8080 check
+
+
+#-----------------------------------------
+# Tomcat 8080
+#-----------------------------------------
+frontend tomcat8080 *:8080
+    default_backend tomcat
+
+backend tomcat
+   server tomcat1 172.17.0.6:8080 check
+
+
+#-----------------------------------------
+# SonarQube 9000
+#-----------------------------------------
+frontend sonarqube9000 *:9000
+    default_backend sonarqube
+
+backend sonarqube
+   server sonarqube1 172.17.0.7:9000 check
+```
+서비스 재시작 systemctl restart haproxy
