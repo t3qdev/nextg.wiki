@@ -34,8 +34,26 @@ Docker 컨테이너 블럭 : Jenkins, Nexus, SonarQube, Tomcat8 (Jboss)
 Nexus 는 아직 Official 배포가 되지 않았다.
 
 기본 배포본에 직접 Nexus 를 설치하도록 한다.
+* # docker pull docker.io/centos           // 이미지 다운
+* # docker run --privileged -itd --name nexus docker.io/centos  /bin/bash   //컨테이너 동작
+* # docker exec -it nexus
+```
+# adduser nexus
+# su - nexus
+nexus# wget http://download.sonatype.com/nexus/oss/nexus-2.13.0-01-bundle.tar.gz
+nexus# tar zxvf nexus-2.13.0-01-bundle.tar.gz
+nexus# mv nexus-2.13.0-01-bundle  nexus
+nexus# vi nexus/bin/nexus
+       RUN_AS_USER=nexus
+nexus# vi nexus/conf/nexus.properties
+       application-port=8081
+nexus# ./nexus/bin/nexus start
+```
+http://~~:8081/nexus/ 로 접근한다.
 
-모니터링(cAdvisor)
+
+
+**모니터링(cAdvisor)**
 * # docker pull docker.io/google/cadvisor
 * # docker run --privileged -itd --name jenkins docker.io/jenkins /bin/bash
 * # docker exec jenkins /usr/local/bin/jenkins.sh
