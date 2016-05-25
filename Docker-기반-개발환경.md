@@ -83,3 +83,4 @@ frontend sonarqube9000 *:9000
 backend sonarqube
    server sonarqube1 172.17.0.7:9000 check
 ```
+서비스 재시작 systemctl restart haproxy
