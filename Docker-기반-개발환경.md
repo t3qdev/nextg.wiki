@@ -9,25 +9,25 @@ Docker 기반의 환경은 하나의 Docker 에 하나의 서버스를 기본 �
 Docker 컨테이너 블럭 : Jenkins, Nexus, SonarQube, Tomcat8 (Jboss)
 
 **Jenkins**
-`# docker pull docker.io/jenkins           // 이미지 다운
-# docker run --privileged -itd --name jenkins docker.io/jenkins  /bin/bash   //컨테이너 동작
-# docker exec jenkins /usr/local/bin/jenkins.sh    // 데몬시작
-# docker ps                          //정상동작/포트 확인   8080포트 사용
-# docker inspect jenkins | grep IP   //아이피확인`
+`# docker pull docker.io/jenkins           // 이미지 다운`
+`# docker run --privileged -itd --name jenkins docker.io/jenkins  /bin/bash   //컨테이너 동작`
+`# docker exec jenkins /usr/local/bin/jenkins.sh    // 데몬시작`
+`# docker ps                          //정상동작/포트 확인   8080포트 사용`
+`# docker inspect jenkins | grep IP   //아이피확인`
  
 **SonarQube**
-# docker pull docker.io/sonarqube           // 이미지 다운
-# docker run --privileged -itd --name sonarqube docker.io/sonarqube  /bin/bash   //컨테이너 동작
-# docker exec sonarqube /opt/sonarqube/bin/run.sh    // 데몬시작 Ctrl+C 로 빠져나옴
-# docker ps                          //정상동작/포트 확인   9000포트 사용
-# docker inspect sonarqube | grep IP   //아이피확인
+`# docker pull docker.io/sonarqube           // 이미지 다운`
+`# docker run --privileged -itd --name sonarqube docker.io/sonarqube  /bin/bash   //컨테이너 동작`
+`# docker exec sonarqube /opt/sonarqube/bin/run.sh    // 데몬시작 Ctrl+C 로 빠져나옴`
+`# docker ps                          //정상동작/포트 확인   9000포트 사용`
+`# docker inspect sonarqube | grep IP   //아이피확인`
 
 **Tomcat8**
-# docker pull docker.io/tomcat           // 이미지 다운
-# docker run --privileged -itd --name tomcat docker.io/tomcat  /bin/bash   //컨테이너 동작
-# docker exec tomcat /usr/local/tomcat/bin/startup.sh    // 데몬시작
-# docker ps                          //정상동작/포트 확인  8080포트사용
-# docker inspect tomcat | grep IP   //아이피확인
+`# docker pull docker.io/tomcat           // 이미지 다운`
+`# docker run --privileged -itd --name tomcat docker.io/tomcat  /bin/bash   //컨테이너 동작`
+`# docker exec tomcat /usr/local/tomcat/bin/startup.sh    // 데몬시작`
+`# docker ps                          //정상동작/포트 확인  8080포트사용`
+`# docker inspect tomcat | grep IP   //아이피확인`
 
 **Nexus**
 Nexus 는 아직 Official 배포가 되지 않았다.
