@@ -114,3 +114,25 @@ backend sonarqube
    server sonarqube1 172.17.0.7:9000 check
 ```
 서비스 재시작 systemctl restart haproxy
+
+
+### 서비스별 설정
+
+**Nexus**
+* http://설치호스트주소:8081/nexus   admin/admin123
+* Repositories > Central > Configuration > Download Remote Index 를 **True** 로 설정
+* Repositories > Central > 마우스 오른쪽 > Update index
+* Repositories > Releases > Configuration >Deployment Policy 를 **Allow Redeploy** 로 설정
+* admin > Profile > password 에서 관리자 패스워드 변경
+* Security > Users > Add > Nexus User > 사용자 입력
+  Role > Add > Nexus Deployment Role,Nexus Developer Role, Repo: All Repositoreis (FullControl)추가
+
+**tomcat**
+
+
+
+**Jenkins**
+
+
+
+
