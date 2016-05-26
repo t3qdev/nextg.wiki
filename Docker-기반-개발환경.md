@@ -34,6 +34,36 @@ Docker 컨테이너 블럭 : Jenkins, Nexus, SonarQube, Tomcat8 (Jboss)
 Nexus 는 아직 Official 배포가 되지 않았다.
 
 기본 배포본에 직접 Nexus 를 설치하도록 한다.
+* # docker pull docker.io/centos           // 이미지 다운
+* # docker run --privileged -itd --name nexus docker.io/centos  /bin/bash   //컨테이너 동작
+* # docker exec -it nexus
+```
+# adduser nexus
+# su - nexus
+nexus# wget http://download.sonatype.com/nexus/oss/nexus-2.13.0-01-bundle.tar.gz
+nexus# tar zxvf nexus-2.13.0-01-bundle.tar.gz
+nexus# mv nexus-2.13.0-01-bundle  nexus
+nexus# vi nexus/bin/nexus
+       RUN_AS_USER=nexus
+nexus# vi nexus/conf/nexus.properties
+       application-port=8081
+nexus# ./nexus/bin/nexus start
+```
+http://~~:8081/nexus/ 로 접근한다.
+
+
+
+**모니터링(cAdvisor)**
+* # docker pull docker.io/google/cadvisor
+* # docker run --privileged -itd --name jenkins docker.io/jenkins /bin/bash
+* # docker exec jenkins /usr/local/bin/jenkins.sh
+* # docker inspect jenkins | grep IP  
+* # docker run -d --privileged -v=/:/rootfs:ro -v=/cgroup:/cgroup:ro  -v=/var/run:/var/run -v=/sys:/sys:ro -v=/var/lib/docker:/var/lib/docker:ro  --name=cadvisor  google/cadvisor:latest /bin/bash
+
+http://~~:8080/  접근하면 모니터링 화면이 나타남.
+
+
+
 
 
 
@@ -84,3 +114,43 @@ backend sonarqube
    server sonarqube1 172.17.0.7:9000 check
 ```
 서비스 재시작 systemctl restart haproxy
+
+
+### 서비스별 설정
+
+**Nexus**
+* http://설치호스트주소:8081/nexus   admin/admin123
+* Repositories > Central > Configuration > Download Remote Index 를 **True** 로 설정
+* Repositories > Central > 마우스 오른쪽 > Update index
+* Repositories > Releases > Configuration >Deployment Policy 를 **Allow Redeploy** 로 설정
+* admin > Profile > password 에서 관리자 패스워드 변경
+* Security > Users > Add > Nexus User > 사용자 입력
+  Role > Add > Nexus Deployment Role,Nexus Developer Role, Repo: All Repositoreis (FullControl)추가
+
+**tomcat**
+매니저 유저추가.
+* # vi /usr/local/tomcat/conf/tomcat-users.xml
+```  
+<role rolename="manager-script"/>
+<role rolename="manager-gui"/>
+<user username="**tomcat**" password="**tomcat**" roles="manager-script,manager-gui"/>
+```
+* # /usr/local/tomcat/bin/shutdown.sh  // 정지
+* # /usr/local/tomcat/bin/start.sh     // 시작
+
+
+**Jenkins**
+접근은 기본 8080이나 톰캣과 포트 중복으로 haproxy 에서 8888으로 변경 하여 접근 
+http://호스트계정:8888/  
+* Jenkins 관리 > 플러그인관리> 설치가능 
+```
+Git Plugin
+Publish over SSH 
+Deploy to container (Tomcat 배포)
+SonarQube Plugin
+Cobertura Plugin
+```
+플러그인 설치
+
+
+
