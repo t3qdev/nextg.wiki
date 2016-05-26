@@ -221,8 +221,8 @@ Git installations
        Context path  : /nextg
        Container  
          Tomcat 7.X
-            Manager user name :  tomcat_user.xml 파일에 추가한 부분과 싱크
-            Manger pasword :     tomcat_user.xml 파일에 추가한 부분과 싱크
+            Manager user name :  tomcat-user.xml 파일에 추가한 부분과 싱크
+            Manger pasword :     tomcat-user.xml 파일에 추가한 부분과 싱크
             Tomcat URL : http://192.123.123.1:8080/
 
 ```
