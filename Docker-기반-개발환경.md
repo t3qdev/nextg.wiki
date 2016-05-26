@@ -134,7 +134,7 @@ backend sonarqube
 ```  
 <role rolename="manager-script"/>
 <role rolename="manager-gui"/>
-<user username="**tomcat**" password="**tomcat**" roles="manager-script,manager-gui"/>
+<user username="tomcat" password="tomcat" roles="manager-script,manager-gui"/>
 ```
 * # /usr/local/tomcat/bin/shutdown.sh  // 정지
 * # /usr/local/tomcat/bin/start.sh     // 시작
