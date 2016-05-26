@@ -152,5 +152,50 @@ Cobertura Plugin
 ```
 플러그인 설치
 
+* Jenkins 관리 > 시스템설정 > JDK
+```
+JDK installations
+  Install automatically uncheck
+  JDK Name : java1.8
+  JAVA_HOME : /usr/lib/jvm/java-8-openjdk-amd64
+```
+* Jenkins 관리 > 시스템설정 > Git
+```
+Git installations
+   Install automatically uncheck
+   Git Name : git
+   Path to Git executable : /usr/bin/git
+```
+* Jenkins 관리 > 시스템설정 > Git plugin
+```
+  user.name 과 user.email 을 입력
+  ~/.gitconfig or git config --list 참조 
+```
+* Jenkins 관리 > 시스템설정 > Maven
+```
+   Maven Name : maven3.3.9
+   Install automatically check
+   Install from Apache : Version 3.3.9
+```
+* Jenkins 관리 > 시스템설정 > E-mail 로 알려줌 (필요한 경우/ gmail예시)
+```
+   SMTP 서버 : smtp.gmail.com
+   Use SMTP Authentication Check 
+   사용자명 : smtpkorea@gmail.com 
+   비밀번호 : 
+   SSL 사용 : check
+   SMTP Port : 465
+   Charset : UTF-8
+```
+* Jenkins 관리 > 시스템설정 > Publish over SSH (옵션)
+```
+  Path to key : /var/lib/jenkins/.ssh/id_rsa
+  SSH Server : 추가 (공개키가 전파된 상황)
+     SSH Server Name: jenkins@host
+     Hostname : 192.168.0.117
+     Username : tomcat
+     Remote Directory : /home/tomcat/webapps
+     (Public key 설정이 어려우면 그냥 password authentication 이용)
+```
 
 
