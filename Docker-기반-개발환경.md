@@ -140,7 +140,7 @@ backend sonarqube
 * # /usr/local/tomcat/bin/start.sh     // 시작
 
 
-**Jenkins**
+**Jenkins 기본설정**
 
 접근은 기본 8080이나 톰캣과 포트 중복으로 haproxy 에서 8888으로 변경 하여 접근 
 http://호스트계정:8888/  
@@ -198,5 +198,33 @@ Git installations
      (Public key 설정이 어려우면 그냥 password authentication 이용)
 ```
 
+**Jenkins Job 생성**
 
-### Job 생성
+새로운 Item > Item 이름
+  Maven project  
+```
+오래된 빌더 삭제 check  
+  보관할 최대갯수: 3
+소스코드관리
+  Git 
+     Repository URL : http://github.com/t3qdev/nextg.git  (알맞게..) 
+        (알맞게.. 경로/repositorys/project.git , git@도메인:/경로/project.git , http://)
+     Credentials : 오픈일때는 none 그렇지 않다면 Add
+     Branches to build : */master  (알맞게..)
+  빌드유발 
+     Build whenever a SNAPSHOP dependency is built check
+  Build
+    Goals and options : clean deploy
+  빌더후조치추가
+    Deploy war/ear/ to container
+       WAR/EAR files : **/*.war
+       Context path  : /nextg
+       Container  
+         Tomcat 7.X
+            Manager user name :  tomcat_user.xml 파일에 추가한 부분과 싱크
+            Manger pasword :     tomcat_user.xml 파일에 추가한 부분과 싱크
+            Tomcat URL : http://192.123.123.1:8080/
+
+```
+
+
