@@ -128,6 +128,7 @@ backend sonarqube
   Role > Add > Nexus Deployment Role,Nexus Developer Role, Repo: All Repositoreis (FullControl)추가
 
 **tomcat**
+
 매니저 유저추가.
 * # vi /usr/local/tomcat/conf/tomcat-users.xml
 ```  
@@ -140,6 +141,7 @@ backend sonarqube
 
 
 **Jenkins**
+
 접근은 기본 8080이나 톰캣과 포트 중복으로 haproxy 에서 8888으로 변경 하여 접근 
 http://호스트계정:8888/  
 * Jenkins 관리 > 플러그인관리> 설치가능 
@@ -150,8 +152,6 @@ Deploy to container (Tomcat 배포)
 SonarQube Plugin
 Cobertura Plugin
 ```
-플러그인 설치
-
 * Jenkins 관리 > 시스템설정 > JDK
 ```
 JDK installations
@@ -199,3 +199,4 @@ Git installations
 ```
 
 
+### Job 생성
