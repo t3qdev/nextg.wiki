@@ -1,0 +1,1 @@
+© 2014 T3Q Co., Ltd. All Rights Reserved.
