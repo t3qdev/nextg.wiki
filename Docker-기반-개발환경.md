@@ -212,6 +212,28 @@ Git installations
      (Public key 설정이 어려우면 그냥 password authentication 이용)
 ```
 
+* Nexus 배포를 위한 메이븐 설정
+```
+/var/jenkins_home/tools/hudson.tasks.Maven_MavenInstallation/maven3.3.9/conf/settings.xml에
+    <server>
+      <id>releases</id>
+      <username>deployment</username>
+      <password>deployment123</password>
+    </server> 
+    <server>
+      <id>snapshots</id>
+      <username>deployment</username>
+      <password>deployment123</password>
+    </server> 
+    <server>
+      <id>thirdparty</id>
+      <username>deployment</username>
+      <password>deployment123</password>
+    </server>
+추가 후 재시작.  deployment/deployment123 은 nexus 기본 계정
+```
+
+
 **Jenkins Job 생성**
 
 새로운 Item > Item 이름
