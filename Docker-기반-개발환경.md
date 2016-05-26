@@ -177,6 +177,20 @@ Git installations
    Install automatically check
    Install from Apache : Version 3.3.9
 ```
+* Jenkins 관리 > 시스템설정 > SonarQube Server
+```
+  SonarQube installations
+    Name : SonarQube5.5
+    Server URL: http://192.168.0.115:9000/
+    Server version: 5.3 or higher
+```
+* Jenkins 관리 > 시스템설정 > SonarQube Scanner
+```
+  SonarQube Scanner installations
+     Install automatically Check
+       SonarQube Scanner Name : SonarQube2.6.1
+       Install from Maven Central : Version SonarQube Scanner 2.6.1
+```
 * Jenkins 관리 > 시스템설정 > E-mail 로 알려줌 (필요한 경우/ gmail예시)
 ```
    SMTP 서버 : smtp.gmail.com
@@ -207,14 +221,18 @@ Git installations
   보관할 최대갯수: 3
 소스코드관리
   Git 
-     Repository URL : http://github.com/t3qdev/nextg.git  (알맞게..) 
+     Repository URL : https://github.com/t3qdev/nextg.git  (알맞게..) 
         (알맞게.. 경로/repositorys/project.git , git@도메인:/경로/project.git , http://)
      Credentials : 오픈일때는 none 그렇지 않다면 Add
      Branches to build : */master  (알맞게..)
   빌드유발 
      Build whenever a SNAPSHOP dependency is built check
   Build
-    Goals and options : clean deploy
+    Goals and options : clean deploy cobertura:cobertura
+  Add Pre-build Step : Execute SonarQube Scanner
+    Pre Steps
+      JDK : java1.8
+      SonarQube Scanner : SonarQube2.6.1 (셀렉박스 안보이면 재시작)
   빌더후조치추가
     Deploy war/ear/ to container
        WAR/EAR files : **/*.war
@@ -226,5 +244,5 @@ Git installations
             Tomcat URL : http://192.123.123.1:8080/
 
 ```
-
-
+Maven,SoarQube 등 Central 설치는 실시간이 아니므로 선택창에 나오지 않는다면 
+플러그인>설치가능한플러그인>재시작 작업을 진행한다.
