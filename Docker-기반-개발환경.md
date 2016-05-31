@@ -233,7 +233,15 @@ Git installations
     </server>
 추가 후 재시작.  deployment/deployment123 은 nexus 기본 계정
 ```
-
+* Rundeck
+```
+Rundeck
+  Instances
+     Name : rundeck
+     URL : http://192.168.0.116:4440/
+     Login : admin
+     Password : admin
+```
 
 **Jenkins Job 생성**
 
