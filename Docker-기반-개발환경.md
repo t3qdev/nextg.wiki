@@ -282,7 +282,7 @@ Rundeck
 Maven,SoarQube 등 Central 설치는 실시간이 아니므로 선택창에 나오지 않는다면 
 플러그인>설치가능한플러그인>재시작 작업을 진행한다.
 
-RunDeck   
+**RunDeck**
 
 기본폴더는 /etc/rundeck 이며 이곳에 설정파일들이 있다.
 
