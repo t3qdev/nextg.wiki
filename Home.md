@@ -23,5 +23,3 @@
 
 ###### 개발서버: Tomcat
  * http://192.168.0.115:8080/nextg
-
-#### [개발환경 파일럿 설정](https://github.com/t3qdev/nextg/wiki/%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD-%ED%8C%8C%EC%9D%BC%EB%9F%BF-%EC%84%A4%EC%A0%95)
