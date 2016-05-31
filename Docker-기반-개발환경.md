@@ -151,6 +151,7 @@ Publish over SSH
 Deploy to container (Tomcat 배포)
 SonarQube Plugin
 Cobertura Plugin
+Rundeck plugin
 ```
 * Jenkins 관리 > 시스템설정 > JDK
 ```
