@@ -281,3 +281,25 @@ Rundeck
 ```
 Maven,SoarQube 등 Central 설치는 실시간이 아니므로 선택창에 나오지 않는다면 
 플러그인>설치가능한플러그인>재시작 작업을 진행한다.
+
+RunDeck   
+
+기본폴더는 /etc/rundeck 이며 이곳에 설정파일들이 있다.
+
+rundeck 유저의 ssk 공개키를 (/var/lib/rundeck/.ssh/id_rsa.pub) 사용할 노드들에 배포하고( ~/.ssh/authorized_key )
+
+/var/rundeck/projects/프로젝트/resources.xml 파일에 노드를 등록해야 한다.
+```
+<project>
+  <node name="docker1" 
+    description="Docker test Server" tags="Deplay" 
+    osFamily="Linux" osName="centOS" hostname="192.168.0.123" osVersion="7.2"  username="t3q" 
+    />
+  <node name="homestar" 
+    description="a humdinger" tags="integration,us-west"    osFamily="unix" hostname="192.168.1.02"  username="alexh">
+    <attribute name="flavor" value="medium"/>
+    <attribute name="package:version" value="2.0"/>
+  </node>
+</project>
+
+```
