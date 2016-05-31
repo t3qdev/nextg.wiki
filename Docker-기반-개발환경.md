@@ -51,6 +51,10 @@ nexus# ./nexus/bin/nexus start
 ```
 http://~~:8081/nexus/ 로 접근한다.
 
+**RunDeck**
+* # docker pull docker.io/jordan/rundeck           // 이미지 다운
+* # docker run --privileged -itd --name rundeck docker.io/jordan/rundeck     //컨테이너 동작
+* http://~~:4440/  admin/admin 로 접근한다.
 
 
 **모니터링(cAdvisor)**
