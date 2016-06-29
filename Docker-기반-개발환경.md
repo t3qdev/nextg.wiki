@@ -12,10 +12,8 @@ Docker 컨테이너 블럭 : Jenkins, Nexus, SonarQube, Tomcat8 (Jboss)
 ```
 * # 1)docker pull docker.io/jenkins           // 이미지 다운
 * # 2)docker run --privileged -itd --name jenkins docker.io/jenkins  /bin/bash   //컨테이너 동작
-
 * # 1) + 2) docker image download (없으면) 및 container 실행
 * # docker run --privileged -d --name jenkins docker.io/jenkins
-
 * # docker exec -it jenkins /usr/local/bin/jenkins.sh    // 데몬시작
 * # docker ps                          //정상동작/포트 확인   8080포트 사용
 * # docker inspect jenkins | grep IP   //아이피확인
