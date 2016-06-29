@@ -308,9 +308,9 @@ rundeck 유저의 ssk 공개키를 (/var/lib/rundeck/.ssh/id_rsa.pub) 사용할 
 
 ```
 sudo iptables -L
-firewall-cmd --list-all
-firewall-cmd --permanent --add-port=추가원하는포트/tcp
-firewall-cmd --reload
+sudo firewall-cmd --list-all
+sudo firewall-cmd --permanent --add-port=추가원하는포트/tcp
+sudo firewall-cmd --reload
 ```
 
 **JIRA  설치**
