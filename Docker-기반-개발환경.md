@@ -10,16 +10,16 @@ Docker 컨테이너 블럭 : Jenkins, Nexus, SonarQube, Tomcat8 (Jboss)
 
 [doker 참고서](http://pyrasis.com/private/2014/11/30/publish-docker-for-the-really-impatient-book)
 
-기본명령어
-이 미 지 조 회 : docker search 이미지이름
-이미지 다운로드 : docker pull 이미지이름
-컨테이너  설치 : docker run --privileged (추가권한모드) -d(데몬으로) --name 컨테이너이름 이미지이름
-컨테이너프로세시보기 : docker ps  or docker ps -a
-컨테이너 내부 터미널 실행 : docker exec -it jenkins /bin/bash    // 빠져 나올 때는 ctrl+p,q
-컨테이너  중지 : docker stop 컨테이너이름
-컨테이너  시작 : docker start 켄테이너이름
-컨테이너  삭제 : docker rm 켄테이너이름
-이 미 지 삭 제 : docker rmi 원본이미지이름
+**기본명령어**
+* 이 미 지 조 회 : docker search 이미지이름
+* 이미지 다운로드 : docker pull 이미지이름
+* 컨테이너  설치 : docker run --privileged (추가권한모드) -d(데몬으로) --name 컨테이너이름 이미지이름
+* 컨테이너프로세시보기 : docker ps  or docker ps -a
+* 컨테이너 내부 터미널 실행 : docker exec -it jenkins /bin/bash    // 빠져 나올 때는 ctrl+p,q
+* 컨테이너  중지 : docker stop 컨테이너이름
+* 컨테이너  시작 : docker start 켄테이너이름
+* 컨테이너  삭제 : docker rm 켄테이너이름
+* 이 미 지 삭 제 : docker rmi 원본이미지이름
 
 **Jenkins**
 * # 1)docker pull docker.io/jenkins           // 이미지 다운
