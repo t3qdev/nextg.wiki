@@ -12,22 +12,16 @@ Docker 컨테이너 블럭 : Jenkins, Nexus, SonarQube, Tomcat8 (Jboss)
 
 
 CentOs에 Docker 설치 
-**사전설치 :
-* sudo yum install net-tools
-* sudo yum install -y epel-release
-**리눅스 버전 확인 
-* uname -a
-* lsb_release -a
-**설치 
-* [https://docs.docker.com/engine/installation/linux/centos/](https://docs.docker.com/engine/installation/linux/centos/)
+*  sudo yum install net-tools
+*  sudo yum install -y epel-release
+*  uname -a
+*  lsb_release -a 
+*  [https://docs.docker.com/engine/installation/linux/centos/](https://docs.docker.com/engine/installation/linux/centos/)
 
 Ubuntu에 Docker 설치 
-**사전설치 :
-**리눅스 버전 확인 
 * uname -a
 * lsb_release -a
-**설치 
-* [https://docs.docker.com/engine/installation/linux/centos/](https://docs.docker.com/engine/installation/linux/centos/)
+* [https://docs.docker.com/engine/installation/linux/ubuntulinux/](https://docs.docker.com/engine/installation/linux/ubuntulinux/)
 
 
 **기본명령어**
