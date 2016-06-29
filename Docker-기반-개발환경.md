@@ -304,7 +304,7 @@ rundeck 유저의 ssk 공개키를 (/var/lib/rundeck/.ssh/id_rsa.pub) 사용할 
 
 ```
 
-**Firewall port 등록(필요시) **
+**Firewall port 등록(필요시)**
 
 ```
 sudo iptables -L
