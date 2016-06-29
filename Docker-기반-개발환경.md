@@ -303,3 +303,13 @@ rundeck 유저의 ssk 공개키를 (/var/lib/rundeck/.ssh/id_rsa.pub) 사용할 
 </project>
 
 ```
+
+**Firewall port 등록(필요시) **
+
+```
+sudo iptables -L
+firewall-cmd --list-all
+firewall-cmd --permanent --add-port=추가원하는포트/tcp
+firewall-cmd --reload
+```
+
