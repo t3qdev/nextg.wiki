@@ -8,14 +8,27 @@ Docker 기반의 환경은 하나의 Docker 에 하나의 서버스를 기본 �
 서비스 분산 관리 : Haproxy
 Docker 컨테이너 블럭 : Jenkins, Nexus, SonarQube, Tomcat8 (Jboss)
 
+[doker 참고서](http://pyrasis.com/private/2014/11/30/publish-docker-for-the-really-impatient-book)
+
+기본명령어
+이 미 지 조 회 : docker search 이미지이름
+이미지 다운로드 : docker pull 이미지이름
+컨테이너  설치 : docker run --privileged (추가권한모드) -d(데몬으로) --name 컨테이너이름 이미지이름
+컨테이너프로세시보기 : docker ps  or docker ps -a
+컨테이너 내부 터미널 실행 : docker exec -it jenkins /bin/bash    // 빠져 나올 때는 ctrl+p,q
+컨테이너  중지 : docker stop 컨테이너이름
+컨테이너  시작 : docker start 켄테이너이름
+컨테이너  삭제 : docker rm 켄테이너이름
+이 미 지 삭 제 : docker rmi 원본이미지이름
+
 **Jenkins**
 * # 1)docker pull docker.io/jenkins           // 이미지 다운
 * # 2)docker run --privileged -itd --name jenkins docker.io/jenkins  /bin/bash   //컨테이너 동작
-* # 1) + 2) docker image download (없으면) 및 container 실행
-* # docker run --privileged -d --name jenkins docker.io/jenkins
+* 
+* # docker run --privileged -d --name jenkins docker.io/jenkins // 이미지 다운 및 컨테이너 설치
+* # docker exec -it jenkins /bin/bash    // 컨테이너 내부 터미널 실행 --> 빠져 나올 때는 ctrl+p,q
 * # docker exec -it jenkins /usr/local/bin/jenkins.sh    // 데몬시작
 * # docker ps                          //정상동작/포트 확인   8080포트 사용
-* # docker inspect jenkins | grep IP   //아이피확인
 * # docker inspect jenkins | grep IP   //아이피확인
 
 **SonarQube**
