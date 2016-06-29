@@ -38,7 +38,7 @@ Ubuntu에 Docker 설치
 **Jenkins**
 * # docker run --privileged -d --name jenkins docker.io/jenkins // 이미지 다운 및 컨테이너 설치
 * # docker exec -it jenkins /bin/bash    // 컨테이너 내부 터미널 실행 --> 빠져 나올 때는 ctrl+p,q
-* # docker exec -it jenkins /usr/local/bin/jenkins.sh    // 데몬시작
+* # docker exec -it jenkins /usr/local/bin/jenkins.sh    // 데몬시작 (데몬모드로 시작하지 않은 경우)
 * # docker ps                          //정상동작/포트 확인   8080포트 사용
 * # docker inspect jenkins | grep IP   //아이피확인
 
