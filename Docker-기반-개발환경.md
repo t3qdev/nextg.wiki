@@ -313,3 +313,9 @@ firewall-cmd --permanent --add-port=추가원하는포트/tcp
 firewall-cmd --reload
 ```
 
+**JIRA  설치**
+
+```
+https://hub.docker.com/r/cptactionhank/atlassian-jira/
+
+```
