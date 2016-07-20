@@ -123,6 +123,22 @@ Nexus 서버의 접근권한을 설정하기 위해서 maven 설정파일인 `/u
  >`Name`: maven  
  >`MAVEN_HOME`: /user/share/maven 
 
+### Jenkin 새로운 Item 생성 
+개발환경에서 소스코드를 빌드하고 WAS에 배포하는 작업을 자동으로 수행하기 위한 Jenkims Item을 생성하며 세부 설정은 다음과 같다.
+
+* 소스 코드 관리  
+GitHub를 연동하기 위해서 Repository URL을 설정하고 GitHub에 접속하기 위한 ID/PW 정보를 입력한다.
+![소스 코드 관리](https://github.com/t3qdev/nextg/wiki/source.png)  
+
+* Build  
+Build 후 Nexus Snapshots 레포지토리에 배포하기 위해서 `deploy` goal을 사용해야 한다.
+![build](https://github.com/t3qdev/nextg/wiki/build_new.png)  
+
+* 빌드 후 조치  
+빌득가 완료된 후에 WAS(Tomcat)에 배포하기 위해서 "Deploy war/ear to a container" 플러그인을 사용한다.  
+(*단, Tomcat Manager 어플리케이션이 활성화 되어 있어야 하고 접근권한이 필요하다. 자세한 사항은 관련 설정을 참고한다.*)  
+![deploy](https://github.com/t3qdev/nextg/wiki/deploy.png)  
+
 
 SonarQube
 ---------
