@@ -16,9 +16,9 @@ RUN echo "root:cloud3336" | chpasswd
 RUN adduser tomcat
 RUN echo "tomcat:cloud3336" | chpasswd
 
-RUN su - tomcat -c "wget http://mirror.navercorp.com/apache/tomcat/tomcat-8/v8.0.35/bin/apache-tomcat-8.0.35.tar.gz -O /home/tomcat/tomcat8.tar.gz"
+RUN su - tomcat -c "wget http://mirror.navercorp.com/apache/tomcat/tomcat-8/v8.0.36/bin/apache-tomcat-8.0.36.tar.gz -O /home/tomcat/tomcat8.tar.gz"
 RUN su - tomcat -c "tar zxvf /home/tomcat/tomcat8.tar.gz"
-RUN su - tomcat -c "mv apache-tomcat-8.0.35 tomcat8"
+RUN su - tomcat -c "mv apache-tomcat-8.0.36 tomcat8"
 RUN su - tomcat -c "rm -f /home/tomcat/tomcat8.tar.gz"
 
 RUN sed -i '/\/tomcat-users/i<role rolename="manager-gui"/>' /home/tomcat/tomcat8/conf/tomcat-users.xml
