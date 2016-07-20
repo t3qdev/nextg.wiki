@@ -159,7 +159,8 @@ CMD ["/usr/sbin/sshd","-D"]
 
 >$ docker run -itd --name jenkins -p 5000:5000 --link tomcat:tomcat --link sonar:sonar --link nexus:nexus jenkins
 
->$ docker exec jenkins su - jenkins -c "java -jar jenkins.war --httpPort=5000"
+>$ docker exec jenkins su - jenkins -c "java -Dorg.apache.commons.jelly.tags.fmt.timeZone=Asia/Seoul -jar jenkins.war --httpPort=5000"
+ TIME ZONE설정을 위해서 위와 같이 실행해 주어야 한다.
 
 note: export MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=128m"
 
