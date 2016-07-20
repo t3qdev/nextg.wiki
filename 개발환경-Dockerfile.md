@@ -87,6 +87,8 @@ Nexus 서버의 접근권한을 설정하기 위해서 maven 설정파일인 `/u
 
 ```
 <servers>
+
+<!-- 배포타겟이되는 Nexus의 계정을 등록 해 준다. 아래 계정은 Nexus Default 임 실제 적용시 변경해야 함. -->
 ...
     <server>
       <id>releases</id>
