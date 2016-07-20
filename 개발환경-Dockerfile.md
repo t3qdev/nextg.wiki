@@ -83,7 +83,7 @@ note: export MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=128m"
 SSH 로 jenkins 컨테이너에 접속한다.
 >$ ssh xxx.xxx.xxx.xxx 
 
-Nexus 서버의 접근권한을 설정하기 위해서 maven 설정파일인 `/usr/share/maven/conf/setting.xml`에 다음의 내용을 추가한다.
+Nexus 서버의 접근권한을 설정하기 위해서 maven 설정파일인 `/usr/share/maven/conf/settings.xml`에 다음의 내용을 추가한다.
 
 ```
 <servers>
