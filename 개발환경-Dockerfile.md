@@ -40,6 +40,94 @@ CMD ["/usr/sbin/sshd","-D"]
 
 >$ docker exec tomcat su - tomcat -c "/home/tomcat/tomcat8/bin/startup.sh"
 
+
+SonarQube
+---------
+
+### build
+
+`Dockerfile`
+```
+FROM docker.io/centos:latest
+MAINTAINER  kyun <kyun@t3q.com>
+
+RUN yum install -y java-1.8.0-openjdk net-tools wget openssh-server unzip
+RUN ssh-keygen -A
+RUN echo "root:cloud3336" | chpasswd
+
+RUN adduser sonar
+RUN echo "sonar:cloud3336" | chpasswd
+RUN su - sonar -c "wget https://sonarsource.bintray.com/Distribution/sonarqube/sonarqube-5.5.zip -O /home/sonar/sonarqube-5.5.zip"
+RUN su - sonar -c "unzip /home/sonar/sonarqube-5.5.zip"
+
+EXPOSE 22
+EXPOSE 9000
+
+CMD ["/usr/sbin/sshd","-D"]
+```
+
+>$ docker build -f sonarDockerfile -t sonar .
+
+
+### run
+
+>$ docker run -itd --name sonar -p 9000:9000 sonar
+
+>$ docker exec sonar su - sonar -c "./sonarqube-5.5/bin/linux-x86-64/sonar.sh start"
+
+
+Nexus
+-----
+
+### build
+
+`Dockerfile`
+```
+FROM docker.io/centos:latest
+MAINTAINER  kyun <kyun@t3q.com>
+
+RUN yum install -y java-1.8.0-openjdk net-tools wget openssh-server
+RUN ssh-keygen -A
+RUN echo "root:cloud3336" | chpasswd
+
+RUN adduser nexus
+RUN echo "nexus:cloud3336" | chpasswd
+RUN su - nexus -c "wget http://download.sonatype.com/nexus/oss/nexus-2.13.0-01-bundle.tar.gz -O /home/nexus/nexus-2.13.0-01-bundle.tar.gz"
+RUN su - nexus -c "tar zxvf /home/nexus/nexus-2.13.0-01-bundle.tar.gz"
+RUN su - nexus -c "mv nexus-2.13.0-01 nexus"
+RUN su - nexus -c "rm -f nexus-2.13.0-01-bundle.tar.gz"
+
+RUN sed -i '/#RUN_AS_USER=/RUN_AS_USER=nexus' /home/nexus/nexus/bin/nexus
+
+EXPOSE 22
+EXPOSE 8081
+
+CMD ["/usr/sbin/sshd","-D"]
+```
+
+>$ docker build -f nexusDockerfile -t nexus .
+
+
+### run
+
+>$ docker run -itd --name nexus -p 8081:8081 nexus
+
+>$ docker exec nexus su - nexus -c "./nexus/bin/nexus start"
+
+### Nexus 서버 설정
+
+`http://서버주소:8081/nexus` 로 접근해서 확인해 보자!
+
+Private library repository 를 사용하기 위해서 Nexus를 설정한다.
+
+* Nexus 서버에 접속한다.
+    * [http://localhost:8081/nexus](http://localhost:8080/nexus/#welcome) 
+* admin/admin123 으로 로그인한다.
+* 좌측 메뉴에서 Repositories를 클릭하고 우측목록화면에서 Central Repository를 선택한다.
+* Configuration 탭에서 Download Remote Indexes를 True로 변경한 후 저장한다.
+
+
+
 Jenkins
 -------
 
@@ -139,88 +227,7 @@ Build 후 Nexus Snapshots 레포지토리에 배포하기 위해서 `deploy` goa
 (*단, Tomcat Manager 어플리케이션이 활성화 되어 있어야 하고 접근권한이 필요하다. 자세한 사항은 관련 설정을 참고한다.*)  
 ![deploy](https://github.com/t3qdev/nextg/wiki/deploy.png)  
 
+tomcat url은 run시  --link옵션의 link_name(다른 곳에서 해당 컨테이너를 참조할 host명) 이른이 되어야 함. 
+위의 docker run시에서 .. docker run -itd --name jenkins -p 5000:5000 --link tomcat:tomcat --link sonar:sonar --link nexus:nexus jenkins
+link run_name:link_name(다른 곳에서 해당 컨테이너를 참조할 host명)
 
-SonarQube
----------
-
-### build
-
-`Dockerfile`
-```
-FROM docker.io/centos:latest
-MAINTAINER  kyun <kyun@t3q.com>
-
-RUN yum install -y java-1.8.0-openjdk net-tools wget openssh-server unzip
-RUN ssh-keygen -A
-RUN echo "root:cloud3336" | chpasswd
-
-RUN adduser sonar
-RUN echo "sonar:cloud3336" | chpasswd
-RUN su - sonar -c "wget https://sonarsource.bintray.com/Distribution/sonarqube/sonarqube-5.5.zip -O /home/sonar/sonarqube-5.5.zip"
-RUN su - sonar -c "unzip /home/sonar/sonarqube-5.5.zip"
-
-EXPOSE 22
-EXPOSE 9000
-
-CMD ["/usr/sbin/sshd","-D"]
-```
-
->$ docker build -f sonarDockerfile -t sonar .
-
-
-### run
-
->$ docker run -itd --name sonar -p 9000:9000 sonar
-
->$ docker exec sonar su - sonar -c "./sonarqube-5.5/bin/linux-x86-64/sonar.sh start"
-
-
-Nexus
------
-
-### build
-
-`Dockerfile`
-```
-FROM docker.io/centos:latest
-MAINTAINER  kyun <kyun@t3q.com>
-
-RUN yum install -y java-1.8.0-openjdk net-tools wget openssh-server
-RUN ssh-keygen -A
-RUN echo "root:cloud3336" | chpasswd
-
-RUN adduser nexus
-RUN echo "nexus:cloud3336" | chpasswd
-RUN su - nexus -c "wget http://download.sonatype.com/nexus/oss/nexus-2.13.0-01-bundle.tar.gz -O /home/nexus/nexus-2.13.0-01-bundle.tar.gz"
-RUN su - nexus -c "tar zxvf /home/nexus/nexus-2.13.0-01-bundle.tar.gz"
-RUN su - nexus -c "mv nexus-2.13.0-01 nexus"
-RUN su - nexus -c "rm -f nexus-2.13.0-01-bundle.tar.gz"
-
-RUN sed -i '/#RUN_AS_USER=/RUN_AS_USER=nexus' /home/nexus/nexus/bin/nexus
-
-EXPOSE 22
-EXPOSE 8081
-
-CMD ["/usr/sbin/sshd","-D"]
-```
-
->$ docker build -f nexusDockerfile -t nexus .
-
-
-### run
-
->$ docker run -itd --name nexus -p 8081:8081 nexus
-
->$ docker exec nexus su - nexus -c "./nexus/bin/nexus start"
-
-### Nexus 서버 설정
-
-`http://서버주소:8081/nexus` 로 접근해서 확인해 보자!
-
-Private library repository 를 사용하기 위해서 Nexus를 설정한다.
-
-* Nexus 서버에 접속한다.
-    * [http://localhost:8081/nexus](http://localhost:8080/nexus/#welcome) 
-* admin/admin123 으로 로그인한다.
-* 좌측 메뉴에서 Repositories를 클릭하고 우측목록화면에서 Central Repository를 선택한다.
-* Configuration 탭에서 Download Remote Indexes를 True로 변경한 후 저장한다.
