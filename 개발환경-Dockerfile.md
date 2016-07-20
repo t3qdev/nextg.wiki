@@ -209,7 +209,7 @@ Nexus 서버의 접근권한을 설정하기 위해서 maven 설정파일인 `/u
  >`Path to Git executable`: /usr/bin/git
  * Maven
  >`Name`: maven  
- >`MAVEN_HOME`: /user/share/maven 
+ >`MAVEN_HOME`: /usr/share/maven 
 
 ### Jenkin 새로운 Item 생성 
 개발환경에서 소스코드를 빌드하고 WAS에 배포하는 작업을 자동으로 수행하기 위한 Jenkims Item을 생성하며 세부 설정은 다음과 같다.
