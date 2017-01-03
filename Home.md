@@ -1,6 +1,6 @@
 ### 통합개발 및 관리 환경 
 #### 개발환경 파일럿 서버구성 (JIRA, GiHub)
-![통합개발환경](https://github.com/t3qdev/nextg/wiki/통합개발환경.png)
+![통합개발환경](https://github.com/t3qdev/nextg/wiki/dev-env.png)
 
 ###### 프로젝트관리: JIRA
 * https://t3qdev.atlassian.net
